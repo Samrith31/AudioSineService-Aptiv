@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    Privileged permissions for AudioSineService system app.
+    Install location: /system/etc/permissions/
+-->
+<permissions>
+    <privapp-permissions package="com.example.audiosineservice">
+        <!-- Required for starting foreground service -->
+        <permission name="android.permission.FOREGROUND_SERVICE"/>
+        
+        <!-- Required for media playback foreground service -->
+        <permission name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+        
+        <!-- Required for starting services from background -->
+        <permission name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND"/>
+        
+        <!-- Required for starting activities from background -->
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+        
+        <!-- Required for receiving broadcast intents -->
+        <permission name="android.permission.BROADCAST_STICKY"/>
+        
+        <!-- Required for audio routing control -->
+        <permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+        
+        <!-- Required for media content control -->
+        <permission name="android.permission.MEDIA_CONTENT_CONTROL"/>
+
+        <!-- Required for A2DP device detection -->
+        <permission name="android.permission.BLUETOOTH_CONNECT" fixed="true"/>
+        
+        <!-- Required for CarAudioManager zone routing (note: android.car.permission prefix) -->
+        <permission name="android.car.permission.CAR_CONTROL_AUDIO_SETTINGS"/>
+        
+        <!-- Optional: for querying audio state -->
+        <permission name="android.permission.QUERY_AUDIO_STATE"/>
+    </privapp-permissions>
+</permissions>

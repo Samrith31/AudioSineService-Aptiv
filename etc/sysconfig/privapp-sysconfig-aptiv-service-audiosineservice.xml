@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    System configuration for AudioSineService.
+    Install location: /system/etc/sysconfig/
+-->
+<config>
+    <install-in-user-type package="com.example.audiosineservice">
+        <install-in user-type="FULL" />
+        <install-in user-type="SYSTEM" />
+    </install-in-user-type>
+</config>

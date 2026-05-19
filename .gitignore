@@ -1,0 +1,16 @@
+.git/
+.gradle/
+build/
+*.iml
+.idea/
+local.properties
+*.apk
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+captures/
+.externalNativeBuild
+.cxx

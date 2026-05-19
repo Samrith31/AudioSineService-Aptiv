@@ -1,0 +1,67 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+android_app {
+    name: "AudioSineService",
+
+    // Automotive / System app configuration
+    privileged: true,
+    platform_apis: true,
+    certificate: "platform",
+
+    // Java sources
+    srcs: [
+        "app/src/main/java/**/*.java",
+    ],
+
+    resource_dirs: [
+        "app/src/main/res",
+    ],
+
+    manifest: "app/src/main/AndroidManifest.xml",
+
+    min_sdk_version: "35",
+    target_sdk_version: "35",
+
+    static_libs: [
+        // AndroidX
+        "androidx.core_core",
+        "androidx.appcompat_appcompat",
+
+        // Optional UI / lifecycle support (safe to keep)
+        "androidx.activity_activity",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.legacy_legacy-support-v4",
+
+        // Automotive libraries
+        "car-qc-lib",
+    ],
+
+
+    libs: [
+        "android.car",
+    ],
+
+    dex_preopt: {
+        enabled: false,
+    },
+
+    // Privileged permissions
+    required: [
+        "privapp-permissions-com.example.audiosineservice.xml",
+        "privapp-sysconfig-aptiv-service-audiosineservice.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-com.example.audiosineservice.xml",
+    src: "etc/permissions/privapp-permissions-com.example.audiosineservice.xml",
+    sub_dir: "permissions",
+}
+
+prebuilt_etc {
+    name: "privapp-sysconfig-aptiv-service-audiosineservice.xml",
+    src: "etc/sysconfig/privapp-sysconfig-aptiv-service-audiosineservice.xml",
+    sub_dir: "sysconfig",
+}

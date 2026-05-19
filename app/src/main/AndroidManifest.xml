@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.audiosineservice">
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    
+    <!-- Bluetooth permissions for A2DP device detection -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    
+    <!-- Car-specific permission for audio zone routing -->
+    <uses-permission android:name="android.car.permission.CAR_CONTROL_AUDIO_SETTINGS" />
+
+    <application
+        android:allowBackup="false"
+        android:label="AudioSineService"
+        android:supportsRtl="true">
+
+        <!-- Background Service -->
+        <service
+            android:name=".AudioSineService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="System audio zone routing service for automotive." />
+        </service>
+
+        <!-- Boot Receiver -->
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ADB Command Receiver -->
+        <receiver
+            android:name=".AudioCommandReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.example.audiosineservice.PLAY_AUDIO" />
+                <action android:name="com.example.audiosineservice.STOP_AUDIO" />
+                <action android:name="com.example.audiosineservice.SET_FREQUENCY" />
+                <action android:name="com.example.audiosineservice.SET_ZONE" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
